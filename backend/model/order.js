@@ -38,15 +38,22 @@ const orderSchema = new mongoose.Schema({
   },
   paymentId: {
     type: String,
-    required: true,
+    required: false,
+  },
+  paymentDetails: {
+    razorpayOrderId: { type: String },
+    razorpayPaymentId: { type: String },
+    razorpaySignature: { type: String },
   },
   status: {
     type: String,
     enum: ['pending', 'paid', 'shipped', 'delivered', 'cancelled'],
-    default: 'pending',}
+    default: 'pending',
+  },
+}, {
+  timestamps: true,
 });
 
 module.exports = mongoose.model('Order', orderSchema);
-    
-   
+
 
